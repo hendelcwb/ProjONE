@@ -25,14 +25,23 @@ class CustomerView:
             e.grid(row=i, column=1, padx=5, pady=2)
             self.entries[campo] = e
 
+        #Cria campo Id oculto na tela para receber CustomerId
+        #Por esse campo que o sistema saberá se deverá Adicionar ou Editar um registro
+        #Alteração realizada por Hendel em 24/12/2026
+        e = tk.Entry(root, width=10)
+        e.grid(row=1, column=3, padx=5, pady=2)
+        self.entries["id"] = e 
+
         # Botão buscar CEP auto-preenche
         tk.Button(root, text="Buscar CEP", command=self.buscar_cep).grid(row=2, column=2)
 
         # Botões CRUD
-        tk.Button(root, text="Adicionar", bg="#4CAF50", fg="white", command=self.adicionar).grid(row=13, column=0, pady=10)
-        tk.Button(root, text="Editar", bg="#2196F3", fg="white", command=self.editar).grid(row=13, column=1)
-        tk.Button(root, text="Excluir", bg="#F44336", fg="white", command=self.excluir).grid(row=13, column=2)
-        tk.Button(root, text="Limpar", bg="#9E9E9E", fg="white", command=self.limpar_campos).grid(row=12, column=2)
+        #Botões Adiciona/Alterar foram substituídos por GRAVAR 24/12/2026 by Hendel
+        #tk.Button(root, text="Adicionar", bg="#4CAF50", fg="white", command=self.adicionar).grid(row=13, column=0, pady=10)
+        #tk.Button(root, text="Editar", bg="#2196F3", fg="white", command=self.editar).grid(row=13, column=1)
+        tk.Button(root,text="Gravar", bg= "#4CAF00", fg="black", command=self.gravar).grid(row=12, column=0 )
+        tk.Button(root, text="Limpar", bg="#9E9E9E", fg="white", command=self.limpar_campos).grid(row=12, column=1)
+        tk.Button(root, text="Excluir", bg="#F44336", fg="white", command=self.excluir).grid(row=12, column=2)
 
         # Tabela
         self.tree = ttk.Treeview(root, columns=("ID","Nome","CPF","Celular","Email"), show="headings")
@@ -66,6 +75,25 @@ class CustomerView:
     def limpar_campos(self):
         for e in self.entries.values():
             e.delete(0, tk.END)
+
+    def gravar(self):
+            #Metodo GRAVAR desenvolvido por Hendel em 24/12/2026 para substituir botões Adicionar/Alterar
+            # CORRECAO: testa o CONTEUDO do campo Id, nao a existencia dele
+            c = self.get_customer()
+            if not validar_cpf(c.cpf):
+                messagebox.showerror("Erro", "CPF invalido!"); return
+            if not validar_email(c.email):
+                messagebox.showerror("Erro", "E-mail invalido!"); return
+            id_texto = self.entries["id"].get().strip()
+            if id_texto:
+                c.id = int(id_texto)
+                self.dao.atualizar(c)
+                messagebox.showinfo("OK", "Cliente atualizado!")
+            else:
+                self.dao.adicionar(c)
+                messagebox.showinfo("OK", f"Cliente adicionado! ID: {c.id}")
+            self.limpar_campos()
+            self.carregar_lista()
 
     def adicionar(self):
         c = self.get_customer()
@@ -108,6 +136,11 @@ class CustomerView:
         sel = self.tree.selection()
         if not sel: return
         id_cliente = self.tree.item(sel[0])["values"][0]
+        
+        #Limpa e Preenche Campo id - Atualizado por Hendel em 24/12/2026
+        self.entries["id"].delete(0, tk.END)
+        self.entries["id"].insert(0, id_cliente or "")
+        
         dados = self.dao.buscar_por_id(id_cliente)
         if not dados: return
         # Preenche todos os campos com os dados completos do banco
