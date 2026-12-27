@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>ProjOne - Cadastro de Clientes</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<h1>ProjOne - Cadastro de Clientes</h1>
+<form id="form-cliente">
+  <label>ID <input id="id" readonly></label>
+  <label>Nome <input id="nome" class="largo" autofocus></label>
+  <label>CPF <input id="cpf" data-mascara="###.###.###-##"></label>
+  <label>CEP <span><input id="cep" data-mascara="#####-###">
+    <button type="button" id="btn-cep" accesskey="b"><u>B</u>uscar CEP</button></span></label>
+  <label>Logradouro <input id="logradouro" class="largo"></label>
+  <label>Número <input id="numero"></label>
+  <label>Complemento <input id="complemento" class="largo"></label>
+  <label>Bairro <input id="bairro" class="medio"></label>
+  <label>Cidade <input id="cidade" class="medio"></label>
+  <label>UF <input id="uf" maxlength="2" class="curto"></label>
+  <label>Telefone Fixo <input id="telefone_fixo" data-mascara="(##) ####-####"></label>
+  <label>Celular <input id="celular" data-mascara="(##) #####-####"></label>
+  <label>E-mail <input id="email" class="largo"></label>
+  <div class="botoes">
+    <button type="submit" class="gravar" accesskey="g"><u>G</u>ravar</button>
+    <button type="button" id="btn-excluir" class="excluir" accesskey="e"><u>E</u>xcluir</button>
+    <button type="button" id="btn-limpar" class="limpar" accesskey="l"><u>L</u>impar</button>
+  </div>
+</form>
+<table id="grade">
+  <thead><tr><th>id</th><th>nome</th><th>cpf</th><th>celular</th><th>email</th></tr></thead>
+  <tbody></tbody>
+</table>
+<script src="/static/script.js"></script>
+</body>
+</html>

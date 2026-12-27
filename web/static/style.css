@@ -1,0 +1,25 @@
+body { font-family: "Segoe UI", sans-serif; background:#f0f0f0; margin:14px 20px; }
+h1 { font-size:20px; margin:0 0 10px; }
+
+/* Grade de 2 colunas: rotulo | campo. Campos alinhados pela esquerda,
+   igual Access/Tkinter. */
+label { display:grid; grid-template-columns:130px auto; align-items:center;
+        gap:8px; margin:3px 0; color:#c00000; text-align:right; }
+label > span { display:flex; gap:6px; align-items:center; }
+label input { width:260px; padding:3px 4px; font:inherit; color:#000;
+              border:1px solid #888; }
+label input.largo { width:520px; }
+label input.medio { width:400px; }
+label input.curto { width:60px; }
+#id { background:#e8e8e8; width:160px; }
+
+.botoes { margin:12px 0 12px 138px; display:flex; gap:28px; }
+button { background:#dce6f1; padding:6px 22px; font:inherit; cursor:pointer;
+         border:1px solid #888; }
+.gravar { color:#009000; } .excluir { color:#c00000; }
+.limpar, #btn-cep { color:#0000c0; }
+
+table { border-collapse:collapse; background:#fff; width:100%; margin-top:8px; }
+th, td { border:1px solid #ccc; padding:5px 8px; text-align:left; }
+tbody tr { cursor:pointer; } tbody tr:hover { background:#eef; }
+tbody tr.selecionado { background:#000; color:#fff; }
