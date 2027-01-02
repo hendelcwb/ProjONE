@@ -8,6 +8,8 @@
 <body>
 <h1>ProjOne - Cadastro de Clientes</h1>
 <form id="form-cliente">
+ <div class="principal">
+  <div class="campos">
   <label>ID <input id="id" readonly></label>
   <label>Nome <input id="nome" class="largo" autofocus></label>
   <label>CPF <input id="cpf" data-mascara="###.###.###-##"></label>
@@ -22,6 +24,14 @@
   <label>Telefone Fixo <input id="telefone_fixo" data-mascara="(##) ####-####"></label>
   <label>Celular <input id="celular" data-mascara="(##) #####-####"></label>
   <label>E-mail <input id="email" class="largo"></label>
+  </div>
+  <aside class="lateral">
+    <div class="foto-caixa"><img id="foto" alt="Foto de perfil"></div>
+    <input type="file" id="arquivo-foto" accept="image/*">
+    <label class="info-rotulo" for="adic_info">Informações Adicionais</label>
+    <textarea id="adic_info" rows="7"></textarea>
+  </aside>
+ </div>
   <div class="botoes">
     <button type="submit" class="gravar" accesskey="g"><u>G</u>ravar</button>
     <button type="button" id="btn-excluir" class="excluir" accesskey="e"><u>E</u>xcluir</button>

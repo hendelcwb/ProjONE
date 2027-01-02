@@ -23,6 +23,7 @@ $("uf").addEventListener("input", e => e.target.value = e.target.value.toUpperCa
 
 function limpar() {
   campos.forEach(c => $(c).value = "");
+  $("adic_info").value = ""; $("foto").src = ""; $("arquivo-foto").value = "";
   document.querySelectorAll("#grade tbody tr").forEach(tr => tr.classList.remove("selecionado"));
   $("nome").focus();
 }
@@ -48,6 +49,7 @@ async function selecionar(id, tr) {
     campo.value = c[nome] ?? "";
     if (campo.dataset.mascara) campo.dispatchEvent(new Event("input"));
   });
+  await carregarInfo(id);
   document.querySelectorAll("#grade tbody tr").forEach(x => x.classList.remove("selecionado"));
   tr.classList.add("selecionado");
 }
@@ -60,6 +62,7 @@ $("form-cliente").addEventListener("submit", async evento => {
     method: "POST", headers: {"Content-Type": "application/json"},
     body: JSON.stringify(dados)});
   const resultado = await resposta.json();
+  if (resposta.ok && resultado.id) await salvarInfo(resultado.id);
   alert(resultado.mensagem || resultado.erro);
   if (resposta.ok) { limpar(); carregarLista(); }
 });
@@ -78,5 +81,25 @@ $("btn-cep").onclick = async () => {
   $("logradouro").value = dados.logradouro; $("bairro").value = dados.bairro;
   $("cidade").value = dados.localidade; $("uf").value = dados.uf;
 };
+
+// --- Foto de perfil + informacoes adicionais ---
+$("arquivo-foto").addEventListener("change", evento => {
+  const arquivo = evento.target.files[0];
+  if (arquivo) $("foto").src = URL.createObjectURL(arquivo);
+});
+
+async function carregarInfo(id) {
+  const info = await (await fetch(`/api/clientes/${id}/info`)).json();
+  $("adic_info").value = info.adic_info || "";
+  $("foto").src = info.tem_foto ? `/api/clientes/${id}/foto?t=${Date.now()}` : "";
+  $("arquivo-foto").value = "";
+}
+
+async function salvarInfo(id) {
+  const dados = new FormData();
+  dados.append("adic_info", $("adic_info").value);
+  if ($("arquivo-foto").files[0]) dados.append("foto", $("arquivo-foto").files[0]);
+  await fetch(`/api/clientes/${id}/info`, {method: "POST", body: dados});
+}
 
 carregarLista();

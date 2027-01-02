@@ -16,14 +16,33 @@ class CustomerDAO:
         conn.close()
         return c
 
-    def listar(self):
+    def listar(self, nome="", cpf=""):
+        """Lista clientes ativos, filtrando por nome e/ou CPF no SQL.
+        Sem filtro, lista todos (comportamento antigo preservado)."""
+        #conexao = conectar()
         conn = conectar()
-        cur = conn.cursor(dictionary=True)
-        cur.execute("SELECT * FROM tbCustomerOne WHERE ativo=1 ORDER BY nome")
-        dados = cur.fetchall()
-        cur.close()
-        conn.close()
-        return dados
+        try:
+            #cursor = conexao.cursor(dictionary=True)
+            cur = conn.cursor(dictionary=True)
+            cur.execute("""
+                SELECT id, nome, cpf, celular, email
+                FROM tbcustomerone
+                WHERE ativo = 1
+                  AND nome LIKE %s
+                  AND cpf LIKE %s
+                ORDER BY nome
+            """, (f"%{nome}%", f"%{cpf}%"))
+            return cur.fetchall()
+        finally:
+            conn.close()
+
+        #conn = conectar()
+        #cur = conn.cursor(dictionary=True)
+        #cur.execute("SELECT * FROM tbCustomerOne WHERE ativo=1 ORDER BY nome")
+        #dados = cur.fetchall()
+        #cur.close()
+        #conn.close()
+        #return dados
 
     def atualizar(self, c):
         conn = conectar()

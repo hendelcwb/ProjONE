@@ -23,3 +23,11 @@ table { border-collapse:collapse; background:#fff; width:100%; margin-top:8px; }
 th, td { border:1px solid #ccc; padding:5px 8px; text-align:left; }
 tbody tr { cursor:pointer; } tbody tr:hover { background:#eef; }
 tbody tr.selecionado { background:#000; color:#fff; }
+
+.principal { display:flex; gap:24px; align-items:flex-start; }
+.lateral { display:flex; flex-direction:column; gap:8px; width:300px; }
+.foto-caixa { width:300px; height:300px; background:#fff; border:1px solid #888;
+              display:flex; align-items:center; justify-content:center; }
+.foto-caixa img { max-width:100%; max-height:100%; }
+.info-rotulo { display:block; text-align:left; color:#c00000; }
+#adic_info { font:inherit; padding:6px; resize:vertical; }
